@@ -1,0 +1,6 @@
+{
+  "name": "TASKFLOW",
+  "description": "Plan Better. Work Smarter. Achieve More. Modern SaaS task management, project tracking, and productivity dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TASKFLOW — Plan Better. Work Smarter. Achieve More.</title>
+    <meta
+      name="description"
+      content="Plan Better. Work Smarter. Achieve More. Modern SaaS task management, project tracking, and productivity dashboard."
+    />
+    <meta property="og:title" content="TASKFLOW — Task Management App" />
+    <meta
+      property="og:description"
+      content="Plan Better. Work Smarter. Achieve More. Modern SaaS task management, project tracking, and productivity dashboard."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <div class="app-shell">
+      <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+        <div class="sidebar-header">
+          <a href="#dashboard" class="brand-lockup" data-nav-page="dashboard">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" />
+                <path
+                  d="M7.5 12.2L10.5 15.2L16.8 8.8"
+                  stroke="#FFFFFF"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="brand-name">TASKFLOW</span>
+          </a>
+          <button
+            type="button"
+            class="icon-btn mobile-only"
+            id="sidebarCloseBtn"
+            aria-label="Close navigation menu"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="sidebar-scroll">
+          <nav class="sidebar-section" aria-label="Primary Pages">
+            <ul class="nav-list">
+              <li>
+                <button type="button" class="nav-item is-active" data-page="dashboard" aria-current="page">
+                  <i data-lucide="layout-dashboard"></i>
+                  <span>Dashboard</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-page="tasks">
+                  <i data-lucide="check-square"></i>
+                  <span>My Tasks</span>
+                  <span class="nav-count tabular-nums" id="navTasksCount">0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-page="projects">
+                  <i data-lucide="folder-kanban"></i>
+                  <span>Projects</span>
+                  <span class="nav-count tabular-nums" id="navProjectsCount">0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-page="calendar">
+                  <i data-lucide="calendar-days"></i>
+                  <span>Calendar</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-page="settings">
+                  <i data-lucide="settings"></i>
+                  <span>Settings</span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="sidebar-section">
+            <div class="sidebar-section-label">My Workspaces</div>
+            <ul class="nav-list" id="workspaceList" role="list">
+              <li>
+                <button type="button" class="workspace-item is-active" data-workspace="all">
+                  <span class="workspace-swatch" style="background-color: #0F172A;"></span>
+                  <span>All Workspaces</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="workspace-item" data-workspace="personal">
+                  <span class="workspace-swatch" style="background-color: #6366F1;"></span>
+                  <span>Personal Workspace</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="workspace-item" data-workspace="design">
+                  <span class="workspace-swatch" style="background-color: #10B981;"></span>
+                  <span>Design Team</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="workspace-item" data-workspace="development">
+                  <span class="workspace-swatch" style="background-color: #F59E0B;"></span>
+                  <span>Development Team</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="account-card">
+            <img
+              id="sidebarUserAvatar"
+              class="user-avatar"
+              src="/assets/images/avatar_alex_1797322610701.jpg"
+              alt="Alex Morgan profile avatar"
+              referrerpolicy="no-referrer"
+            />
+            <div class="account-meta">
+              <div class="account-name" id="sidebarUserName">Alex Morgan</div>
+              <div class="account-email" id="sidebarUserEmail">alex@taskflow.io</div>
+            </div>
+            <button
+              type="button"
+              class="icon-btn"
+              id="accountMenuBtn"
+              aria-label="Open account menu"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <i data-lucide="chevrons-up-down"></i>
+            </button>
+          </div>
+
+          <div class="popover-menu account-popover" id="accountPopover" role="menu" hidden>
+            <button type="button" class="popover-item" data-account-action="profile" role="menuitem">
+              <i data-lucide="user"></i>
+              <span>Profile &amp; Account</span>
+            </button>
+            <button type="button" class="popover-item" data-account-action="theme" role="menuitem">
+              <i data-lucide="moon"></i>
+              <span id="accountThemeLabel">Switch to Dark Mode</span>
+            </button>
+            <button type="button" class="popover-item" data-account-action="shortcuts" role="menuitem">
+              <i data-lucide="keyboard"></i>
+              <span>Keyboard Shortcuts</span>
+            </button>
+            <button type="button" class="popover-item" data-account-action="export" role="menuitem">
+              <i data-lucide="download"></i>
+              <span>Export Tasks JSON</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Viewport -->
+      <div class="main-wrapper">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              class="icon-btn mobile-menu-btn"
+              id="mobileMenuBtn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+            >
+              <i data-lucide="menu"></i>
+            </button>
+            <div class="topbar-title-group">
+              <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+              <span class="topbar-breadcrumb" id="topbarBreadcrumb">All Workspaces</span>
+            </div>
+          </div>
+
+          <div class="topbar-search">
+            <i data-lucide="search" class="search-icon"></i>
+            <input
+              type="search"
+              id="globalSearchInput"
+              class="search-input"
+              placeholder="Search tasks, projects, or assignees..."
+              aria-label="Search tasks and projects"
+              autocomplete="off"
+            />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            <div class="search-results-dropdown" id="globalSearchResults" hidden></div>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="notification-anchor">
+              <button
+                type="button"
+                class="icon-btn topbar-icon-btn"
+                id="notificationBtn"
+                aria-label="View notifications"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <i data-lucide="bell"></i>
+                <span class="notif-badge tabular-nums" id="notificationCount" hidden>0</span>
+              </button>
+              <div class="popover-menu notifications-popover" id="notificationsPopover" hidden>
+                <div class="popover-header">
+                  <span class="popover-title">Deadlines &amp; Alerts</span>
+                  <button type="button" class="text-link-btn" id="markAllReadBtn">Dismiss all</button>
+                </div>
+                <div class="notifications-list" id="notificationsList"></div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="topbarAddTaskBtn">
+              <i data-lucide="plus"></i>
+              <span>Add New Task</span>
+            </button>
+
+            <button
+              type="button"
+              class="avatar-trigger"
+              id="topbarAvatarBtn"
+              aria-label="Go to profile settings"
+              title="Account Settings"
+            >
+              <img
+                id="topbarUserAvatar"
+                class="user-avatar"
+                src="/assets/images/avatar_alex_1797322610701.jpg"
+                alt="Alex Morgan avatar"
+                referrerpolicy="no-referrer"
+              />
+            </button>
+          </div>
+        </header>
+
+        <main class="main-content" id="mainContent" tabindex="-1">
+          <!-- STAGE 1: DASHBOARD PAGE -->
+          <section class="page-view is-active" id="page-dashboard" aria-labelledby="dashboardGreeting">
+            <div class="page-hero-row">
+              <div>
+                <h2 class="greeting-title" id="dashboardGreeting">Good morning, Alex 👋</h2>
+                <p class="greeting-subtitle">Here's what's happening with your projects today.</p>
+              </div>
+              <div class="hero-quick-actions" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" id="openAnalyticsReportBtn">
+                  <i data-lucide="bar-chart-3"></i>
+                  <span>Analytics Report</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="dashboardViewTasksBtn">
+                  <i data-lucide="kanban"></i>
+                  <span>Open Board</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 KPI Statistics Cards -->
+            <div class="stats-grid" id="dashboardStatsGrid"></div>
+
+            <!-- Productivity Chart + Upcoming Deadlines -->
+            <div class="dashboard-analytics-grid">
+              <article class="card productivity-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Weekly Productivity</h3>
+                    <p class="card-subtitle">Tasks completed per day across the current week</p>
+                  </div>
+                  <div class="completion-readout">
+                    <span class="completion-value tabular-nums" id="weeklyCompletionPct">0%</span>
+                    <span class="completion-label">Completion rate</span>
+                  </div>
+                </div>
+                <div class="chart-container" id="weeklyProductivityChart" aria-label="Weekly productivity bar chart"></div>
+              </article>
+
+              <article class="card deadlines-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Upcoming Deadlines</h3>
+                    <p class="card-subtitle">Priority tasks approaching due date</p>
+                  </div>
+                  <button type="button" class="text-link-btn" data-nav-jump="calendar">
+                    View calendar
+                  </button>
+                </div>
+                <ul class="deadlines-list" id="upcomingDeadlinesList"></ul>
+              </article>
+            </div>
+
+            <!-- Recent Tasks Table -->
+            <article class="card recent-tasks-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Recent Tasks</h3>
+                  <p class="card-subtitle">Latest activity across active workspaces</p>
+                </div>
+                <button type="button" class="text-link-btn" data-nav-jump="tasks">
+                  View all tasks
+                </button>
+              </div>
+              <div class="table-responsive" id="recentTasksContainer"></div>
+            </article>
+
+            <!-- Activity Audit Log Feed -->
+            <article class="card audit-log-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Activity Audit Log</h3>
+                  <p class="card-subtitle">Chronological record of task and project updates</p>
+                </div>
+                <span class="audit-count-label tabular-nums" id="auditLogCount">0 events</span>
+              </div>
+              <ul class="audit-log-list" id="dashboardAuditLog"></ul>
+            </article>
+          </section>
+
+          <!-- STAGE 2 & 3: MY TASKS PAGE -->
+          <section class="page-view" id="page-tasks" aria-labelledby="tasksPageHeading" hidden>
+            <div class="section-header-row">
+              <div>
+                <h2 class="section-heading" id="tasksPageHeading">My Tasks</h2>
+                <p class="section-subheading" id="tasksPageSubheading">
+                  Organize, prioritize, and move tasks from backlog to completion.
+                </p>
+              </div>
+              <div class="section-header-actions">
+                <div class="segmented-control" role="tablist" aria-label="Task view mode">
+                  <button
+                    type="button"
+                    class="segmented-btn is-active"
+                    id="viewModeListBtn"
+                    data-view-mode="list"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    <i data-lucide="list"></i>
+                    <span>List</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    id="viewModeKanbanBtn"
+                    data-view-mode="kanban"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    <i data-lucide="columns-3"></i>
+                    <span>Kanban</span>
+                  </button>
+                </div>
+                <button type="button" class="btn btn-primary" id="tasksAddBtn">
+                  <i data-lucide="plus"></i>
+                  <span>New Task</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter & Sort Toolbar -->
+            <div class="toolbar-card" id="tasksFilterBar">
+              <div class="toolbar-search">
+                <i data-lucide="search"></i>
+                <input
+                  type="search"
+                  id="tasksSearchInput"
+                  placeholder="Filter by title or description..."
+                  aria-label="Filter tasks"
+                />
+              </div>
+
+              <div class="toolbar-filters">
+                <label class="select-wrap">
+                  <span class="sr-only">Filter by status</span>
+                  <select id="tasksStatusFilter" aria-label="Filter by status">
+                    <option value="all">All Statuses</option>
+                    <option value="todo">To Do</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="review">Review</option>
+                    <option value="completed">Completed</option>
+                  </select>
+                </label>
+
+                <label class="select-wrap">
+                  <span class="sr-only">Filter by priority</span>
+                  <select id="tasksPriorityFilter" aria-label="Filter by priority">
+                    <option value="all">All Priorities</option>
+                    <option value="high">High Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="low">Low Priority</option>
+                  </select>
+                </label>
+
+                <label class="select-wrap">
+                  <span class="sr-only">Filter by project</span>
+                  <select id="tasksProjectFilter" aria-label="Filter by project">
+                    <option value="all">All Projects</option>
+                  </select>
+                </label>
+
+                <label class="select-wrap">
+                  <span class="sr-only">Filter by tag</span>
+                  <select id="tasksTagFilter" aria-label="Filter by tag">
+                    <option value="all">All Tags</option>
+                  </select>
+                </label>
+
+                <label class="select-wrap">
+                  <span class="sr-only">Sort tasks</span>
+                  <select id="tasksSortSelect" aria-label="Sort tasks">
+                    <option value="due_asc">Due Date (Soonest)</option>
+                    <option value="due_desc">Due Date (Latest)</option>
+                    <option value="priority_desc">Priority (High–Low)</option>
+                    <option value="title_asc">Title (A–Z)</option>
+                  </select>
+                </label>
+
+                <button type="button" class="btn btn-ghost" id="tasksClearFiltersBtn">
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- List View -->
+            <div class="card tasks-list-card" id="tasksListView"></div>
+
+            <!-- Kanban View -->
+            <div class="kanban-board" id="tasksKanbanView" hidden></div>
+          </section>
+
+          <!-- STAGE 4: PROJECTS PAGE -->
+          <section class="page-view" id="page-projects" aria-labelledby="projectsPageHeading" hidden>
+            <div class="section-header-row">
+              <div>
+                <h2 class="section-heading" id="projectsPageHeading">Projects</h2>
+                <p class="section-subheading">
+                  Track delivery progress, task allocation, and target milestones across teams.
+                </p>
+              </div>
+              <button type="button" class="btn btn-primary" id="addProjectBtn">
+                <i data-lucide="folder-plus"></i>
+                <span>New Project</span>
+              </button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid"></div>
+          </section>
+
+          <!-- STAGE 5: CALENDAR PAGE -->
+          <section class="page-view" id="page-calendar" aria-labelledby="calendarPageHeading" hidden>
+            <div class="section-header-row">
+              <div>
+                <h2 class="section-heading" id="calendarPageHeading">Calendar</h2>
+                <p class="section-subheading">
+                  Visualize upcoming deadlines by priority and schedule tasks directly on any date.
+                </p>
+              </div>
+              <div class="calendar-legend" aria-label="Priority color legend">
+                <span class="legend-item"><span class="legend-dot priority-high"></span>High</span>
+                <span class="legend-item"><span class="legend-dot priority-medium"></span>Medium</span>
+                <span class="legend-item"><span class="legend-dot priority-low"></span>Low</span>
+              </div>
+            </div>
+
+            <div class="calendar-layout">
+              <article class="card calendar-main-card">
+                <div class="calendar-toolbar">
+                  <div class="calendar-nav-group">
+                    <button type="button" class="icon-btn" id="calendarPrevBtn" aria-label="Previous month">
+                      <i data-lucide="chevron-left"></i>
+                    </button>
+                    <h3 class="calendar-month-title" id="calendarMonthTitle">December 2026</h3>
+                    <button type="button" class="icon-btn" id="calendarNextBtn" aria-label="Next month">
+                      <i data-lucide="chevron-right"></i>
+                    </button>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="calendarTodayBtn">
+                    Today
+                  </button>
+                </div>
+
+                <div class="calendar-weekdays" aria-hidden="true">
+                  <span>Sun</span>
+                  <span>Mon</span>
+                  <span>Tue</span>
+                  <span>Wed</span>
+                  <span>Thu</span>
+                  <span>Fri</span>
+                  <span>Sat</span>
+                </div>
+                <div class="calendar-grid" id="calendarGrid" role="grid" aria-labelledby="calendarMonthTitle"></div>
+              </article>
+
+              <aside class="card calendar-detail-card" id="calendarDayPanel" aria-label="Selected day tasks">
+                <div class="calendar-detail-header">
+                  <div>
+                    <div class="calendar-detail-kicker">Selected Date</div>
+                    <h3 class="calendar-detail-date" id="calendarSelectedDateLabel">December 15, 2026</h3>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" id="calendarAddForDateBtn">
+                    <i data-lucide="plus"></i>
+                    <span>Add Task</span>
+                  </button>
+                </div>
+                <div class="calendar-day-tasks" id="calendarDayTasksList"></div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- STAGE 7: SETTINGS PAGE -->
+          <section class="page-view" id="page-settings" aria-labelledby="settingsPageHeading" hidden>
+            <div class="section-header-row">
+              <div>
+                <h2 class="section-heading" id="settingsPageHeading">Settings</h2>
+                <p class="section-subheading">
+                  Manage your profile details, visual theme, and local data backups.
+                </p>
+              </div>
+            </div>
+
+            <div class="settings-grid">
+              <!-- Profile Card -->
+              <article class="card settings-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Profile</h3>
+                    <p class="card-subtitle">Update how your name and avatar appear across workspaces</p>
+                  </div>
+                </div>
+                <form id="profileSettingsForm" class="settings-form" novalidate>
+                  <div class="profile-avatar-row">
+                    <img
+                      id="settingsAvatarPreview"
+                      class="settings-avatar-lg"
+                      src="/assets/images/avatar_alex_1797322610701.jpg"
+                      alt="Selected user profile avatar"
+                      referrerpolicy="no-referrer"
+                    />
+                    <div class="avatar-choices" role="radiogroup" aria-label="Choose profile avatar">
+                      <button
+                        type="button"
+                        class="avatar-choice-btn is-selected"
+                        data-avatar-url="/assets/images/avatar_alex_1797322610701.jpg"
+                        aria-label="Portrait 1"
+                      >
+                        <img src="/assets/images/avatar_alex_1797322610701.jpg" alt="Portrait option 1" />
+                      </button>
+                      <button
+                        type="button"
+                        class="avatar-choice-btn"
+                        data-avatar-url="/assets/images/avatar_maya_1797322610616.jpg"
+                        aria-label="Portrait 2"
+                      >
+                        <img src="/assets/images/avatar_maya_1797322610616.jpg" alt="Portrait option 2" />
+                      </button>
+                      <button
+                        type="button"
+                        class="avatar-choice-btn"
+                        data-avatar-url="/assets/images/avatar_jordan_1797322611592.jpg"
+                        aria-label="Portrait 3"
+                      >
+                        <img src="/assets/images/avatar_jordan_1797322611592.jpg" alt="Portrait option 3" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="form-field">
+                      <label for="profileNameInput">Full Name</label>
+                      <input type="text" id="profileNameInput" required maxlength="60" />
+                      <span class="field-error" id="profileNameError"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="profileEmailInput">Email Address</label>
+                      <input type="email" id="profileEmailInput" required maxlength="90" />
+                      <span class="field-error" id="profileEmailError"></span>
+                    </div>
+                  </div>
+
+                  <div class="settings-form-footer">
+                    <button type="submit" class="btn btn-primary">Save Profile</button>
+                  </div>
+                </form>
+              </article>
+
+              <!-- Appearance Card -->
+              <article class="card settings-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Appearance</h3>
+                    <p class="card-subtitle">Choose your preferred color theme for TaskFlow</p>
+                  </div>
+                </div>
+                <div class="theme-options-grid">
+                  <button
+                    type="button"
+                    class="theme-option-card is-active"
+                    id="themeLightBtn"
+                    data-theme-choice="light"
+                  >
+                    <div class="theme-preview theme-preview-light" aria-hidden="true">
+                      <span class="preview-sidebar"></span>
+                      <span class="preview-body">
+                        <span class="preview-bar"></span>
+                        <span class="preview-block"></span>
+                      </span>
+                    </div>
+                    <div class="theme-option-info">
+                      <span class="theme-option-title">Light Mode</span>
+                      <span class="theme-option-desc">Crisp neutral surface for bright environments</span>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="theme-option-card"
+                    id="themeDarkBtn"
+                    data-theme-choice="dark"
+                  >
+                    <div class="theme-preview theme-preview-dark" aria-hidden="true">
+                      <span class="preview-sidebar"></span>
+                      <span class="preview-body">
+                        <span class="preview-bar"></span>
+                        <span class="preview-block"></span>
+                      </span>
+                    </div>
+                    <div class="theme-option-info">
+                      <span class="theme-option-title">Dark Mode</span>
+                      <span class="theme-option-desc">Low-glare slate palette for evening focus</span>
+                    </div>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Data Management Card -->
+              <article class="card settings-card settings-card-wide">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Data Management</h3>
+                    <p class="card-subtitle">Export backups, import tasks from JSON, or reset workspace data</p>
+                  </div>
+                </div>
+                <div class="data-actions-list">
+                  <div class="data-action-row">
+                    <div>
+                      <div class="data-action-title">Export Tasks &amp; Projects</div>
+                      <div class="data-action-desc">Download a portable JSON snapshot of all tasks, projects, and settings.</div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="exportJsonBtn">
+                      <i data-lucide="download"></i>
+                      <span>Export JSON</span>
+                    </button>
+                  </div>
+
+                  <div class="data-action-row">
+                    <div>
+                      <div class="data-action-title">Import from JSON</div>
+                      <div class="data-action-desc">Restore tasks and projects from a previously exported TaskFlow JSON file.</div>
+                    </div>
+                    <div>
+                      <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+                      <button type="button" class="btn btn-secondary" id="importJsonBtn">
+                        <i data-lucide="upload"></i>
+                        <span>Import JSON</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="data-action-row">
+                    <div>
+                      <div class="data-action-title">Restore Demo Workspace</div>
+                      <div class="data-action-desc">Reset tasks and projects back to the initial 24-task commercial sample dataset.</div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="resetDemoBtn">
+                      <i data-lucide="rotate-ccw"></i>
+                      <span>Restore Demo Data</span>
+                    </button>
+                  </div>
+
+                  <div class="data-action-row data-action-danger">
+                    <div>
+                      <div class="data-action-title">Clear All Data</div>
+                      <div class="data-action-desc">Remove all tasks and projects from LocalStorage to start with a blank slate.</div>
+                    </div>
+                    <button type="button" class="btn btn-danger" id="clearDataBtn">
+                      <i data-lucide="trash-2"></i>
+                      <span>Clear Demo Data</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Task Create / Edit Modal -->
+    <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle" hidden>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="taskModalTitle">Create New Task</h2>
+          <button type="button" class="icon-btn" data-close-modal="taskModal" aria-label="Close task modal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <form id="taskForm" class="modal-form" novalidate>
+          <input type="hidden" id="taskIdInput" />
+
+          <div class="form-field">
+            <label for="taskTitleInput">Task Title <span class="required-mark">*</span></label>
+            <input
+              type="text"
+              id="taskTitleInput"
+              placeholder="e.g., Finalize checkout flow prototypes"
+              required
+              maxlength="120"
+            />
+            <span class="field-error" id="taskTitleError"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="taskDescInput">Description</label>
+            <textarea
+              id="taskDescInput"
+              rows="3"
+              placeholder="Add acceptance criteria, links, or implementation notes..."
+              maxlength="500"
+            ></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="taskProjectInput">Project <span class="required-mark">*</span></label>
+              <select id="taskProjectInput" required></select>
+              <span class="field-error" id="taskProjectError"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="taskStatusInput">Status</label>
+              <select id="taskStatusInput">
+                <option value="todo">To Do</option>
+                <option value="in_progress">In Progress</option>
+                <option value="review">Review</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-field">
+              <label for="taskPriorityInput">Priority</label>
+              <select id="taskPriorityInput">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="taskDueDateInput">Due Date <span class="required-mark">*</span></label>
+              <input type="date" id="taskDueDateInput" required />
+              <span class="field-error" id="taskDueDateError"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="taskAssigneeInput">Assignee</label>
+              <select id="taskAssigneeInput">
+                <option value="Alex">Alex</option>
+                <option value="Maya">Maya</option>
+                <option value="Jordan">Jordan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="time-tracking-section">
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="taskEstimatedHoursInput">Estimated Hours</label>
+                <input
+                  type="number"
+                  id="taskEstimatedHoursInput"
+                  min="0"
+                  max="500"
+                  step="0.5"
+                  placeholder="e.g., 4"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="taskLoggedHoursInput">Time Logged (hrs)</label>
+                <input
+                  type="number"
+                  id="taskLoggedHoursInput"
+                  min="0"
+                  max="500"
+                  step="0.25"
+                  placeholder="0"
+                />
+              </div>
+            </div>
+            <div class="time-quick-actions">
+              <span class="time-quick-label">Quick log:</span>
+              <button type="button" class="btn btn-secondary btn-xs" data-quick-time="15">+15m</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-quick-time="30">+30m</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-quick-time="60">+1h</button>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="newTaskTagInput">Tags</label>
+              <div class="subtask-add-row">
+                <input
+                  type="text"
+                  id="newTaskTagInput"
+                  placeholder="Add tag (e.g., UI, API)..."
+                  maxlength="24"
+                  aria-label="New task tag"
+                />
+                <button type="button" class="btn btn-secondary btn-sm" id="addTaskTagBtn">Add</button>
+              </div>
+              <div class="modal-tags-list" id="taskModalTagsList"></div>
+            </div>
+
+            <div class="form-field">
+              <label>Color Flag</label>
+              <div class="color-swatches" id="taskFlagSwatches" role="radiogroup" aria-label="Task color flag">
+                <button type="button" class="color-swatch flag-swatch-none is-selected" data-flag-color="" aria-label="No flag" title="No flag">
+                  <i data-lucide="slash"></i>
+                </button>
+                <button type="button" class="color-swatch" data-flag-color="#6366F1" style="background:#6366F1;" aria-label="Indigo flag"></button>
+                <button type="button" class="color-swatch" data-flag-color="#10B981" style="background:#10B981;" aria-label="Emerald flag"></button>
+                <button type="button" class="color-swatch" data-flag-color="#F59E0B" style="background:#F59E0B;" aria-label="Amber flag"></button>
+                <button type="button" class="color-swatch" data-flag-color="#EC4899" style="background:#EC4899;" aria-label="Pink flag"></button>
+                <button type="button" class="color-swatch" data-flag-color="#0EA5E9" style="background:#0EA5E9;" aria-label="Sky flag"></button>
+              </div>
+              <input type="hidden" id="taskColorFlagInput" value="" />
+            </div>
+          </div>
+
+          <div class="subtasks-section">
+            <div class="subtasks-header">
+              <label for="newSubtaskInput">Subtasks</label>
+              <span class="subtasks-progress-text tabular-nums" id="subtasksProgressText">0 / 0 completed</span>
+            </div>
+            <div class="subtasks-progress-track" id="subtasksProgressTrack" hidden>
+              <div class="subtasks-progress-fill" id="subtasksProgressFill" style="width: 0%;"></div>
+            </div>
+            <ul class="subtasks-list" id="taskSubtasksList"></ul>
+            <div class="subtask-add-row">
+              <input
+                type="text"
+                id="newSubtaskInput"
+                placeholder="Add a subtask step and press Enter..."
+                maxlength="120"
+                aria-label="New subtask title"
+              />
+              <button type="button" class="btn btn-secondary btn-sm" id="addSubtaskBtn">
+                <i data-lucide="plus"></i>
+                <span>Add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="taskModal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveTaskBtn">Save Task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Project Create / Edit Modal -->
+    <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="projectModalTitle">Create Project</h2>
+          <button type="button" class="icon-btn" data-close-modal="projectModal" aria-label="Close project modal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <form id="projectForm" class="modal-form" novalidate>
+          <input type="hidden" id="projectIdInput" />
+
+          <div class="form-field">
+            <label for="projectNameInput">Project Name <span class="required-mark">*</span></label>
+            <input
+              type="text"
+              id="projectNameInput"
+              placeholder="e.g., Q1 Onboarding Overhaul"
+              required
+              maxlength="80"
+            />
+            <span class="field-error" id="projectNameError"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="projectDescInput">Description</label>
+            <textarea
+              id="projectDescInput"
+              rows="3"
+              placeholder="Briefly describe the project scope and deliverable..."
+              maxlength="300"
+            ></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="projectCategoryInput">Category</label>
+              <select id="projectCategoryInput">
+                <option value="Design">Design</option>
+                <option value="Development">Development</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Operations">Operations</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="projectWorkspaceInput">Workspace</label>
+              <select id="projectWorkspaceInput">
+                <option value="personal">Personal Workspace</option>
+                <option value="design">Design Team</option>
+                <option value="development">Development Team</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="projectDueDateInput">Target Due Date <span class="required-mark">*</span></label>
+              <input type="date" id="projectDueDateInput" required />
+              <span class="field-error" id="projectDueDateError"></span>
+            </div>
+
+            <div class="form-field">
+              <label>Project Color</label>
+              <div class="color-swatches" id="projectColorSwatches" role="radiogroup" aria-label="Project color">
+                <button type="button" class="color-swatch is-selected" data-color="#6366F1" style="background:#6366F1;" aria-label="Indigo"></button>
+                <button type="button" class="color-swatch" data-color="#10B981" style="background:#10B981;" aria-label="Emerald"></button>
+                <button type="button" class="color-swatch" data-color="#F59E0B" style="background:#F59E0B;" aria-label="Amber"></button>
+                <button type="button" class="color-swatch" data-color="#EC4899" style="background:#EC4899;" aria-label="Pink"></button>
+                <button type="button" class="color-swatch" data-color="#0EA5E9" style="background:#0EA5E9;" aria-label="Sky"></button>
+              </div>
+              <input type="hidden" id="projectColorInput" value="#6366F1" />
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="projectModal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveProjectBtn">Save Project</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-backdrop" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmModalTitle" hidden>
+      <div class="modal-dialog modal-dialog-sm">
+        <div class="modal-header">
+          <h2 class="modal-title" id="confirmModalTitle">Confirm Action</h2>
+          <button type="button" class="icon-btn" data-close-modal="confirmModal" aria-label="Close confirmation">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="confirm-body">
+          <p id="confirmModalMessage">Are you sure you want to proceed?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmModalActionBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal-backdrop" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle" hidden>
+      <div class="modal-dialog modal-dialog-sm">
+        <div class="modal-header">
+          <h2 class="modal-title" id="shortcutsModalTitle">Keyboard Shortcuts</h2>
+          <button type="button" class="icon-btn" data-close-modal="shortcutsModal" aria-label="Close shortcuts">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="shortcuts-body">
+          <div class="shortcuts-group">
+            <div class="shortcuts-group-title">Quick Actions</div>
+            <div class="shortcut-row">
+              <span>Create new task</span>
+              <kbd class="kbd-key">N</kbd>
+            </div>
+            <div class="shortcut-row">
+              <span>Focus search</span>
+              <kbd class="kbd-key">/</kbd>
+            </div>
+            <div class="shortcut-row">
+              <span>Switch to List / Kanban view</span>
+              <span class="kbd-pair"><kbd class="kbd-key">L</kbd> <kbd class="kbd-key">K</kbd></span>
+            </div>
+            <div class="shortcut-row">
+              <span>Open analytics report</span>
+              <kbd class="kbd-key">R</kbd>
+            </div>
+            <div class="shortcut-row">
+              <span>Open shortcuts reference</span>
+              <kbd class="kbd-key">?</kbd>
+            </div>
+            <div class="shortcut-row">
+              <span>Close modal or popover</span>
+              <kbd class="kbd-key">Esc</kbd>
+            </div>
+          </div>
+          <div class="shortcuts-group">
+            <div class="shortcuts-group-title">Navigation</div>
+            <div class="shortcut-row">
+              <span>Dashboard</span>
+              <kbd class="kbd-key">1</kbd>
+            </div>
+            <div class="shortcut-row">
+              <span>My Tasks</span>
+              <kbd class="kbd-key">2</kbd>
+            </div>
+            <div class="shortcut-row">
+              <span>Projects</span>
+              <kbd class="kbd-key">3</kbd>
+            </div>
+            <div class="shortcut-row">
+              <span>Calendar</span>
+              <kbd class="kbd-key">4</kbd>
+            </div>
+            <div class="shortcut-row">
+              <span>Settings</span>
+              <kbd class="kbd-key">5</kbd>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-close-modal="shortcutsModal">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics & Time Tracking Report Modal -->
+    <div class="modal-backdrop" id="analyticsModal" role="dialog" aria-modal="true" aria-labelledby="analyticsModalTitle" hidden>
+      <div class="modal-dialog modal-dialog-lg">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="analyticsModalTitle">Task Analytics &amp; Time Report</h2>
+            <p class="modal-subtitle" id="analyticsModalSubtitle">Productivity trends, hours logged per project, and completion velocity</p>
+          </div>
+          <button type="button" class="icon-btn" data-close-modal="analyticsModal" aria-label="Close analytics report">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="analytics-modal-body" id="analyticsModalBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="exportAnalyticsCsvBtn">
+            <i data-lucide="download"></i>
+            <span>Export CSV Report</span>
+          </button>
+          <button type="button" class="btn btn-primary" data-close-modal="analyticsModal">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Ordered Vanilla Scripts -->
+    <script src="/assets/vendor/lucide.min.js" defer></script>
+    <script src="/js/storage.js" defer></script>
+    <script src="/js/tasks.js" defer></script>
+    <script src="/js/projects.js" defer></script>
+    <script src="/js/calendar.js" defer></script>
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>
